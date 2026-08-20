@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+data/quiz.db
+data/quiz.db-wal
+data/quiz.db-shm
+data/admin_config.json
