@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Admin - O'yinni boshqarish{% endblock %}
+{% block body %}
+{% set active_page = 'dashboard' %}
+{% include "_admin_nav.html" %}
+<div class="wrap">
+  <h1>Faol o'yin</h1>
+  <p><span class="pill" id="connStatus">Ulanmoqda...</span> &nbsp; <span class="pill" id="employeeCount">0 xodim ulangan</span></p>
+
+  <div class="card" id="stateCard">
+    <div id="idleBlock" class="center">
+      <p>Hozircha faol o'yin yo'q.</p>
+      <a href="{{ url_for('admin.new_game') }}" class="btn">🎮 Yangi o'yin boshlash</a>
+    </div>
+
+    <div id="activeBlock" style="display:none;">
+      <div class="question-meta" style="text-align:center;">SAVOL <span id="qIndex">-</span> / <span id="qTotal">-</span> &nbsp;|&nbsp; Holat: <span id="gameStatus">-</span></div>
+      <div class="question-text center" id="qText" style="margin-top: 6px;">-</div>
+      <div class="timer" id="timerCircle" style="margin: 16px auto;">--</div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Guruh</th><th>Holat</th></tr></thead>
+          <tbody id="groupStatusBody"></tbody>
+        </table>
+      </div>
+
+      <div class="btn-group" style="margin-top: 18px; justify-content: center;">
+        <button class="btn btn-secondary" id="pauseBtn">⏸ Pauza</button>
+        <button class="btn btn-secondary" id="resumeBtn" style="display:none;">▶️ Davom ettirish</button>
+        <button class="btn" id="nextBtn">⏭ Keyingi savol</button>
+        <button class="btn btn-danger" id="finishBtn">⏹ O'yinni yakunlash</button>
+      </div>
+    </div>
+
+    <div id="finishedBlock" style="display:none;" class="hero">
+      <div class="emoji">🏆</div>
+      <div>O'YIN YAKUNLANDI</div>
+      <div class="winner-name" id="finalWinnerName">-</div>
+      <div class="btn-group" style="justify-content: center; margin-top: 20px;">
+        <a href="{{ url_for('admin.new_game') }}" class="btn">🎮 Yangi o'yin</a>
+        <a href="{{ url_for('admin.dashboard') }}" class="btn btn-secondary">Bosh sahifaga</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🏆 Joriy reyting</h3>
+    <ul class="scoreboard" id="scoreboard"></ul>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

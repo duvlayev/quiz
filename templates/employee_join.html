@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Quizzzzz - ishdan keyinga qo'shilish{% endblock %}
+{% block body %}
+<div class="wrap wrap-narrow">
+  <div class="hero">
+    <div class="emoji">🏆</div>
+    <h1>Jamoaviy o'yin <br/> Quizzzzz - ishdan keyin</h1>
+    <p>Ismingizni kiriting va guruhingizni tanlang</p>
+  </div>
+
+  <div class="card">
+    {% if error %}<div class="error-msg">{{ error }}</div>{% endif %}
+    <form method="post" action="{{ url_for('employee.join') }}" id="joinForm">
+      <label for="name">Ismingiz</label>
+      <input type="text" id="name" name="name" placeholder="Masalan: Ali Valiyev" maxlength="50" required autofocus>
+
+      <label>Qaysi guruhga a'zosiz?</label>
+      {% if groups %}
+      <div class="group-grid" id="groupGrid">
+        {% for g in groups %}
+        <div class="group-choice" data-id="{{ g.id }}" style="border-color: {{ g.color }}22;">
+          <div class="dot" style="background: {{ g.color }}; margin: 0 auto 8px; width:16px; height:16px;"></div>
+          {{ g.name }}
+        </div>
+        {% endfor %}
+      </div>
+      <input type="hidden" name="group_id" id="groupIdInput" value="">
+      {% else %}
+      <p>Hozircha guruhlar yaratilmagan. Iltimos, admin bilan bog'laning.</p>
+      {% endif %}
+
+      <button type="submit" class="btn btn-block btn-lg" style="margin-top: 24px;" {% if not groups %}disabled{% endif %}>Kirish</button>
+    </form>
+  </div>
+  <p class="footer-note">Admin panel uchun <a href="{{ url_for('admin.login') }}" style="color: var(--primary);">bu yerga</a> o'ting.</p>
+</div>
+
+<script>
+  const grid = document.getElementById('groupGrid');
+  const input = document.getElementById('groupIdInput');
+  if (grid) {
+    grid.querySelectorAll('.group-choice').forEach(el => {
+      el.addEventListener('click', () => {
+        grid.querySelectorAll('.group-choice').forEach(x => x.classList.remove('selected'));
+        el.classList.add('selected');
+        input.value = el.dataset.id;
+      });
+    });
+  }
+  document.getElementById('joinForm').addEventListener('submit', (e) => {
+    if (grid && !input.value) {
+      e.preventDefault();
+      alert("Iltimos, guruhingizni tanlang.");
+    }
+  });
+</script>
+{% endblock %}

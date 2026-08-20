@@ -1,0 +1,11 @@
+<div class="topbar">
+  <div class="brand">⚙️ Quiz Admin</div>
+  <div class="nav">
+    <a href="{{ url_for('admin.dashboard') }}" class="{{ 'active' if active_page == 'dashboard' }}">Bosh sahifa</a>
+    <a href="{{ url_for('admin.groups') }}" class="{{ 'active' if active_page == 'groups' }}">Guruhlar</a>
+    <a href="{{ url_for('admin.employees') }}" class="{{ 'active' if active_page == 'employees' }}">Xodimlar</a>
+    <a href="{{ url_for('admin.questions') }}" class="{{ 'active' if active_page == 'questions' }}">Savollar</a>
+    <a href="{{ url_for('admin.results') }}" class="{{ 'active' if active_page == 'results' }}">Natijalar</a>
+    <a href="{{ url_for('admin.logout') }}">Chiqish</a>
+  </div>
+</div>

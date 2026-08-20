@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Admin - Xodimlar{% endblock %}
+{% block body %}
+{% set active_page = 'employees' %}
+{% include "_admin_nav.html" %}
+<div class="wrap">
+  <h1>Xodimlar</h1>
+  <p>Ro'yxatdan o'tgan barcha xodimlar ({{ users | length }} ta)</p>
+
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Ism</th><th>Guruh</th><th>Ro'yxatdan o'tgan</th><th></th></tr>
+        </thead>
+        <tbody>
+          {% for u in users %}
+          <tr>
+            <td>{{ u.name }}</td>
+            <td>
+              {% set g = groups.get(u.group_id) %}
+              {% if g %}
+              <span class="badge" style="background: {{ g.color }};">{{ g.name }}</span>
+              {% else %}
+              <span class="small-muted">Guruhsiz</span>
+              {% endif %}
+            </td>
+            <td class="small-muted">{{ u.created_at }}</td>
+            <td>
+              <div class="form-row">
+                <form method="post" class="form-row">
+                  <input type="hidden" name="action" value="move">
+                  <input type="hidden" name="user_id" value="{{ u.id }}">
+                  <select name="group_id" onchange="this.form.submit()" style="padding: 6px 8px; width: auto;">
+                    <option value="">Guruhni o'zgartirish</option>
+                    {% for ag in all_groups %}
+                    <option value="{{ ag.id }}" {{ 'selected' if ag.id == u.group_id }}>{{ ag.name }}</option>
+                    {% endfor %}
+                  </select>
+                </form>
+                <form method="post" onsubmit="return confirm('Xodimni o\'chirishni tasdiqlaysizmi?');">
+                  <input type="hidden" name="action" value="delete">
+                  <input type="hidden" name="user_id" value="{{ u.id }}">
+                  <button type="submit" class="btn btn-sm btn-danger">O'chirish</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="4" class="small-muted">Hozircha hech kim ro'yxatdan o'tmagan.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Guruh o'zgarishlari tarixi</h3>
+    {% if logs %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Xodim</th><th>Eskisi</th><th>Yangisi</th><th>Vaqt</th></tr></thead>
+        <tbody>
+          {% for l in logs %}
+          <tr>
+            <td>{{ l.user_name }}</td>
+            <td>{{ l.old_group_name or '-' }}</td>
+            <td>{{ l.new_group_name or '-' }}</td>
+            <td class="small-muted">{{ l.changed_at }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="small-muted">Hali hech qanday o'zgarish qayd etilmagan.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

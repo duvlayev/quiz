@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Admin - Guruhlar{% endblock %}
+{% block body %}
+{% set active_page = 'groups' %}
+{% include "_admin_nav.html" %}
+<div class="wrap">
+  <h1>Guruhlar</h1>
+  <p>5 ta jamoani boshqaring: nomi, rangi va a'zolari</p>
+
+  <div class="card">
+    <h3>Yangi guruh qo'shish</h3>
+    <form method="post" class="form-row">
+      <input type="hidden" name="action" value="create">
+      <input type="text" name="name" placeholder="Guruh nomi" required style="max-width: 220px;">
+      <input type="color" name="color" value="#3b82f6" style="width: 60px; padding: 4px;">
+      <button type="submit" class="btn">Qo'shish</button>
+    </form>
+  </div>
+
+  {% for g in groups %}
+  <div class="card">
+    <div class="form-row" style="justify-content: space-between;">
+      <div class="form-row">
+        <span class="color-swatch" style="background: {{ g.color }};"></span>
+        <strong>{{ g.name }}</strong>
+        {% if not g.active %}<span class="locked-tag">NOFAOL</span>{% endif %}
+        <span class="small-muted">({{ members[g.id] | length }} a'zo)</span>
+      </div>
+      <form method="post" class="form-row">
+        <input type="hidden" name="action" value="toggle">
+        <input type="hidden" name="group_id" value="{{ g.id }}">
+        <button type="submit" class="btn btn-sm btn-secondary">{{ 'Faollashtirish' if not g.active else 'Nofaollashtirish' }}</button>
+      </form>
+    </div>
+
+    <form method="post" class="form-row" style="margin-top: 14px;">
+      <input type="hidden" name="action" value="update">
+      <input type="hidden" name="group_id" value="{{ g.id }}">
+      <input type="text" name="name" value="{{ g.name }}" style="max-width: 200px;">
+      <input type="color" name="color" value="{{ g.color }}" style="width: 50px; padding: 4px;">
+      <button type="submit" class="btn btn-sm btn-secondary">Saqlash</button>
+    </form>
+
+    {% if members[g.id] %}
+    <div class="small-muted" style="margin-top: 12px;">
+      A'zolar: {{ members[g.id] | map(attribute='name') | join(', ') }}
+    </div>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

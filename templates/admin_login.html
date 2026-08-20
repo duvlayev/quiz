@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Admin kirish{% endblock %}
+{% block body %}
+<div class="wrap wrap-narrow">
+  <div class="hero">
+    <div class="emoji">⚙️</div>
+    <h1>Admin panel</h1>
+    <p>Viktorinani boshqarish uchun tizimga kiring</p>
+  </div>
+  <div class="card">
+    {% if error %}<div class="error-msg">{{ error }}</div>{% endif %}
+    <form method="post">
+      <label for="username">Login</label>
+      <input type="text" id="username" name="username" required autofocus autocomplete="username">
+      <label for="password">Parol</label>
+      <input type="password" id="password" name="password" required autocomplete="current-password">
+      <button type="submit" class="btn btn-block" style="margin-top: 20px;">Kirish</button>
+    </form>
+  </div>
+  <p class="footer-note"><a href="{{ url_for('employee.index') }}" style="color: var(--primary);">&larr; Xodim sahifasiga qaytish</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Admin - Natijalar{% endblock %}
+{% block body %}
+{% set active_page = 'results' %}
+{% include "_admin_nav.html" %}
+<div class="wrap">
+  <h1>Natijalar</h1>
+  <p>Kunlik va haftalik reytinglar tarixi</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Bugun ({{ today }})</h3>
+      {% if daily %}
+      <ul class="scoreboard">
+        {% for r in daily %}
+        <li class="{{ 'leader' if loop.first }}">
+          <span class="name"><span class="dot" style="background: {{ r.color }}"></span>{{ r.name }}</span>
+          <span class="points">{{ r.points }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="small-muted">Bugun hali o'yin o'ynalmagan.</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h3>Shu hafta ({{ week_key }})</h3>
+      {% if weekly %}
+      <ul class="scoreboard">
+        {% for r in weekly %}
+        <li class="{{ 'leader' if loop.first }}">
+          <span class="name"><span class="dot" style="background: {{ r.color }}"></span>{{ r.name }}</span>
+          <span class="points">{{ r.points }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="small-muted">Shu hafta hali o'yin o'ynalmagan.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <p class="small-muted">G'oliblar har kuni soat 17:00 da, haftalik g'olib esa juma kuni soat 17:00 da avtomatik e'lon qilinadi.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Quizzzzz - ishdan keyin - {{ user.name }}{% endblock %}
+{% block body %}
+<div class="topbar">
+  <div class="brand">🏆 Quizzzzz - ishdan keyin </div>
+  <div class="nav">
+    <span class="pill" id="connStatus">Ulanmoqda...</span>
+    <a href="{{ url_for('employee.change_group') }}">Guruhni o'zgartirish</a>
+  </div>
+</div>
+
+<div class="wrap wrap-narrow">
+  <div class="card center" id="userCard">
+    <div class="badge" id="groupBadge" style="background: {{ group.color if group else '#333' }};">
+      {{ group.name if group else "Guruhsiz" }}
+    </div>
+    <h2 style="margin-top: 10px;">{{ user.name }}</h2>
+    <div class="small-muted">Joriy ball: <strong id="myPoints">0</strong></div>
+  </div>
+
+  <div class="card" id="gameCard">
+    <div id="idleView" class="center">
+      <div style="font-size: 2.6rem;">⏳</div>
+      <h2>Kuting...</h2>
+      <p>Admin o'yinni boshlashini kuting. Sahifani yopmang.</p>
+    </div>
+
+    <div id="questionView" style="display:none;">
+      <div class="question-box">
+        <div class="question-meta">SAVOL <span id="qIndex">1</span> / <span id="qTotal">?</span></div>
+        <div class="question-text" id="qText">...</div>
+        <div class="timer" id="timerCircle">--</div>
+      </div>
+      <div class="answers-grid" id="answersGrid">
+        <button class="answer-btn" data-opt="A"><span class="letter">A</span><span class="opt-text" id="optA"></span></button>
+        <button class="answer-btn" data-opt="B"><span class="letter">B</span><span class="opt-text" id="optB"></span></button>
+        <button class="answer-btn" data-opt="C"><span class="letter">C</span><span class="opt-text" id="optC"></span></button>
+        <button class="answer-btn" data-opt="D"><span class="letter">D</span><span class="opt-text" id="optD"></span></button>
+      </div>
+      <div class="status-line info" id="statusLine"></div>
+    </div>
+
+    <div id="finishedView" style="display:none;" class="hero">
+      <div class="emoji">🏆</div>
+      <div>O'YIN YAKUNLANDI</div>
+      <div class="winner-name" id="finalWinnerName">-</div>
+      <p id="finalWinnerPoints"></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🏆 Jamoalar reytingi</h3>
+    <ul class="scoreboard" id="scoreboard"></ul>
+  </div>
+</div>
+
+<div id="confettiLayer" class="confetti-layer" style="display:none;"></div>
+
+<script>
+  window.QUIZ_USER = {
+    id: {{ user.id }},
+    groupId: {{ (user.group_id or 'null') }}
+  };
+</script>
+<script src="{{ url_for('static', filename='js/employee.js') }}"></script>
+{% endblock %}

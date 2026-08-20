@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Admin - Savollar{% endblock %}
+{% block body %}
+{% set active_page = 'questions' %}
+{% include "_admin_nav.html" %}
+<div class="wrap">
+  <h1>Savollar bazasi</h1>
+  <p>{{ questions | length }} ta savol ({{ questions | selectattr('active') | list | length }} tasi aktiv)</p>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}{% for m in messages %}<div class="flash-msg">{{ m }}</div>{% endfor %}{% endif %}
+  {% endwith %}
+
+  <div class="card">
+    <h3>Yangi savol qo'shish</h3>
+    <form method="post">
+      <input type="hidden" name="action" value="create">
+      <label>Savol matni</label>
+      <textarea name="question" rows="2" required></textarea>
+      <div class="grid-2">
+        <div><label>A variant</label><input type="text" name="option_a" required></div>
+        <div><label>B variant</label><input type="text" name="option_b" required></div>
+        <div><label>C variant</label><input type="text" name="option_c" required></div>
+        <div><label>D variant</label><input type="text" name="option_d" required></div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label>To'g'ri javob</label>
+          <select name="correct_option">
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+          </select>
+        </div>
+        <div><label>Kategoriya (ixtiyoriy)</label><input type="text" name="category"></div>
+      </div>
+      <label>Qiyinlik darajasi (ixtiyoriy)</label>
+      <input type="text" name="difficulty" placeholder="Masalan: Oson / O'rta / Qiyin">
+      <button type="submit" class="btn" style="margin-top: 16px;">Qo'shish</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3>CSV orqali import qilish (ixtiyoriy)</h3>
+    <p class="small-muted">Format: question,option_a,option_b,option_c,option_d,correct_option,category,difficulty</p>
+    <form method="post" enctype="multipart/form-data" class="form-row">
+      <input type="hidden" name="action" value="import_csv">
+      <input type="file" name="csv_file" accept=".csv">
+      <button type="submit" class="btn btn-secondary">Import qilish</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3>Barcha savollar</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Savol</th><th>To'g'ri</th><th>Holat</th><th></th></tr></thead>
+        <tbody>
+          {% for q in questions %}
+          <tr>
+            <td style="max-width: 340px;">{{ q.question }}</td>
+            <td><span class="badge" style="background: var(--green);">{{ q.correct_option }}</span></td>
+            <td>{% if q.active %}<span class="small-muted">Aktiv</span>{% else %}<span class="locked-tag">Nofaol</span>{% endif %}</td>
+            <td>
+              <div class="form-row">
+                <form method="post"><input type="hidden" name="action" value="toggle"><input type="hidden" name="question_id" value="{{ q.id }}"><button class="btn btn-sm btn-secondary">{{ 'Yoqish' if not q.active else "O'chirish" }}</button></form>
+                <form method="post" onsubmit="return confirm('Savolni butunlay o\'chirishni tasdiqlaysizmi?');"><input type="hidden" name="action" value="delete"><input type="hidden" name="question_id" value="{{ q.id }}"><button class="btn btn-sm btn-danger">Sil</button></form>
+              </div>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="4" class="small-muted">Hozircha savollar yo'q.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

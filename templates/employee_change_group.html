@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Guruhni o'zgartirish{% endblock %}
+{% block body %}
+<div class="wrap wrap-narrow">
+  <div class="hero" style="padding: 24px 20px 8px;">
+    <h1>Guruhni o'zgartirish</h1>
+    <p>Hozirgi guruhingiz: <strong>{{ groups | selectattr('id', 'equalto', user.group_id) | map(attribute='name') | first or "Belgilanmagan" }}</strong></p>
+  </div>
+  <div class="card">
+    <form method="post">
+      <div class="group-grid" id="groupGrid">
+        {% for g in groups %}
+        <div class="group-choice {% if g.id == user.group_id %}selected{% endif %}" data-id="{{ g.id }}">
+          <div class="dot" style="background: {{ g.color }}; margin: 0 auto 8px; width:16px; height:16px;"></div>
+          {{ g.name }}
+        </div>
+        {% endfor %}
+      </div>
+      <input type="hidden" name="group_id" id="groupIdInput" value="{{ user.group_id or '' }}">
+      <div class="btn-group" style="margin-top: 22px;">
+        <a href="{{ url_for('employee.play') }}" class="btn btn-secondary">Bekor qilish</a>
+        <button type="submit" class="btn">Saqlash</button>
+      </div>
+    </form>
+  </div>
+  <p class="footer-note">Guruh o'zgartirilganda bu holat admin panelida qayd etiladi.</p>
+</div>
+<script>
+  const grid = document.getElementById('groupGrid');
+  const input = document.getElementById('groupIdInput');
+  grid.querySelectorAll('.group-choice').forEach(el => {
+    el.addEventListener('click', () => {
+      grid.querySelectorAll('.group-choice').forEach(x => x.classList.remove('selected'));
+      el.classList.add('selected');
+      input.value = el.dataset.id;
+    });
+  });
+</script>
+{% endblock %}

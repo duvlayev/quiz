@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Admin - Yangi o'yin{% endblock %}
+{% block body %}
+{% set active_page = 'dashboard' %}
+{% include "_admin_nav.html" %}
+<div class="wrap wrap-narrow">
+  <h1>🎮 Yangi o'yin</h1>
+  <p>Bazada {{ active_count }} ta aktiv savol mavjud</p>
+
+  {% if error %}<div class="error-msg">{{ error }}</div>{% endif %}
+
+  {% if active_count == 0 %}
+  <div class="card">
+    <p>Aktiv savollar mavjud emas. Iltimos, avval <a href="{{ url_for('admin.questions') }}" style="color: var(--primary);">savollar bo'limida</a> savol qo'shing.</p>
+  </div>
+  {% else %}
+  <div class="card">
+    <form method="post">
+      <label>Savollar soni</label>
+      <input type="number" name="question_count" min="1" max="{{ active_count }}" value="{{ [config.DEFAULT_QUESTION_COUNT, active_count] | min }}" required>
+
+      <label>Har bir savol uchun vaqt (soniya)</label>
+      <input type="number" name="time_per_question" min="3" max="120" value="{{ config.DEFAULT_TIME_PER_QUESTION }}" required>
+
+      <label>To'g'ri javob uchun ball</label>
+      <input type="number" name="points_correct" min="1" max="1000" value="{{ config.DEFAULT_POINTS_CORRECT }}" required>
+
+      <button type="submit" class="btn btn-block btn-lg" style="margin-top: 22px;">🚀 O'yinni boshlash</button>
+    </form>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

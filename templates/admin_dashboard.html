@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Admin - Bosh sahifa{% endblock %}
+{% block body %}
+{% set active_page = 'dashboard' %}
+{% include "_admin_nav.html" %}
+<div class="wrap">
+  <h1>Bosh sahifa</h1>
+  <p>Bugungi holat va tezkor amallar</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Bugungi holat</h3>
+      <ul class="scoreboard">
+        {% for g in groups %}
+        <li>
+          <span class="name"><span class="dot" style="background: {{ g.color }}"></span>{{ g.name }}</span>
+          <span class="points">{{ daily.get(g.id, 0) }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Joriy o'yin holati</h3>
+      <p class="pill">{{ state.status }}</p>
+      {% if state.question %}
+      <p>Savol {{ state.index }} / {{ state.total }}: <strong>{{ state.question.text }}</strong></p>
+      {% endif %}
+      <div class="small-muted">Jami ro'yxatdan o'tgan xodimlar: {{ employee_count }}</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Tezkor amallar</h3>
+    <div class="btn-group">
+      <a href="{{ url_for('admin.new_game') }}" class="btn btn-lg">🎮 Yangi o'yin</a>
+      <a href="{{ url_for('admin.game_control') }}" class="btn btn-secondary btn-lg">▶️ Faol o'yinni boshqarish</a>
+      <a href="{{ url_for('admin.questions') }}" class="btn btn-secondary">❓ Savollar</a>
+      <a href="{{ url_for('admin.groups') }}" class="btn btn-secondary">👥 Guruhlar</a>
+      <a href="{{ url_for('admin.employees') }}" class="btn btn-secondary">🧑‍💼 Xodimlar</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
